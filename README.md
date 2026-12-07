@@ -13,7 +13,7 @@ Industrial IoT traffic and bay interlock backend + Angular operator console for 
 
 ### Option A — Supabase (Managed PostgreSQL)
 1. Create a Supabase project in the closest region (e.g., Singapore `ap-southeast-1`).
-2. Copy the **Shared pooler – Session mode (port 5432)** connection string from **Connect** into `backend/.env`:
+2. Copy `backend/.env.example` to `backend/.env`, then paste the **Shared pooler – Session mode (port 5432)** connection string from **Connect** into it:
    ```env
    PORT=4000
    DATABASE_URL=postgresql://postgres.<project-ref>:<password>@<pooler-host>:5432/postgres
@@ -22,7 +22,7 @@ Industrial IoT traffic and bay interlock backend + Angular operator console for 
    CORS_ORIGIN=http://localhost:4200
    LOG_LEVEL=info
    ```
-3. Run migrations and seed `Junction A`:
+3. Run migrations and seed `Junction A` (`npm install` at the root also installs `backend/` and `frontend/`):
    ```bash
    npm install
    npm run migrate
@@ -34,7 +34,7 @@ Industrial IoT traffic and bay interlock backend + Angular operator console for 
    ```bash
    docker compose up -d db
    ```
-2. Set `backend/.env`:
+2. Copy `backend/.env.example` to `backend/.env` and set:
    ```env
    PORT=4000
    DATABASE_URL=postgresql://postgres:postgres@localhost:5432/interlock
@@ -298,7 +298,7 @@ Open questions for evaluators: exact scope of `sequence_no`; whether emergencies
 | DOC-1..6, SUB-1..3 | README, OpenAPI 3.0 + Swagger UI (`/api/docs`), Postman collection | ✅ Completed | Present in `docs/` |
 
 **Next Steps:**
-1. Connect `backend/.env` to your Supabase Session Pooler `DATABASE_URL` and run `npm run migrate && npm run seed`.
+1. Verified from a clean clone: `npm install && npm run migrate && npm run seed && npm test` (local PostgreSQL) and the running app against Supabase. The Docker path (`docker compose up -d db`, Option B) uses standard images but was not run on the development machine (no Docker installed); it is the documented fallback for evaluators.
 2. Optional enhancements: multi-instance junction lease coordination, operator JWT/RBAC authentication, MQTT broker auth/TLS hardening, Prometheus metrics, and Playwright E2E tests.
 
 ---
