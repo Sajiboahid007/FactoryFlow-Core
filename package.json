@@ -4,6 +4,7 @@
   "private": true,
   "description": "Factory Floor Traffic & Bay Interlock System (CSI Smart Tech Assessment)",
   "scripts": {
+    "postinstall": "node scripts/install-all.mjs",
     "dev": "concurrently -n backend,frontend -c cyan,magenta \"npm --prefix backend run dev\" \"npm --prefix frontend start\"",
     "build": "npm --prefix backend run build && npm --prefix frontend run build",
     "test": "npm --prefix backend test && npm --prefix frontend run test -- --watch=false",
