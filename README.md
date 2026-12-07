@@ -355,3 +355,15 @@ I directed the AI tools and made the decisions; most of the code was generated b
 - **Formatting churn:** a Prettier run switched quote style across files, producing a noisy diff unrelated to the task; it had to be corrected.
 - **Stale documentation:** this README previously said the integration suite had never been run and gave outdated test counts, and the local Docker example pointed `DATABASE_URL_TEST` at the dev database (which the tests wipe). These were corrected.
 - **Domain issues caught by unit tests during the first build:** `RETURN_TO_AUTOMATIC` from `DEGRADED` had to pass through `ALL_RED` before `GREEN`, and `decideNextPhase` auto-triggered immediately after telemetry ingestion.
+
+---
+
+## Contributors
+
+| Contributor | Role |
+|---|---|
+| **Sajiboahid007** (author) | Project owner: requirements and scope, Supabase setup, manual testing, review of all changes, and submission (see §6, "My own work"). |
+| **Claude Code** (Anthropic, Claude Opus 5.5) | AI pair programmer: spec-compliance audits, bug fixes, MQTT adapter, frontend features, tests, and documentation (see §6, "Tools"). |
+| **Antigravity coding agent** (Gemini 4 Hydrogen) | First implementation of the backend, frontend, tests and docs (see §6, "Tools"). |
+
+Commits made with Claude Code carry a `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` trailer, so GitHub lists Claude as a co-author on them.
